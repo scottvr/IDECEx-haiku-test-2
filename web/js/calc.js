@@ -207,11 +207,16 @@ document.addEventListener("DOMContentLoaded", function () {
         const defaults = {
             R_star: 1, f_p: 0.2, n_e: 1, f_l: 0.1, f_i: 0.01, f_c: 0.1, L: 1000
         };
+        // Put the solve-for choice back to N through the same path the select uses,
+        // so the fields show N and calculate() solves for N.
+        if (currentSolveFor !== "N") {
+            solveForSelect.value = "N";
+            updateSolveForVariable();
+        }
         variables.forEach(v => {
             inputs[v].value = defaults[v];
             locks[v].checked = false;
         });
-        solveForSelect.value = "N";
         calculationHistory = {
             traces: [{ id: 1, name: "Trace 1", calculations: [] }],
             currentTraceIndex: 0
