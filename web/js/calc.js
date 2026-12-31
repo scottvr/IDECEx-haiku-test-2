@@ -146,7 +146,10 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     
         if (isValid) {
-            const result = solveEquation(currentSolveFor, values);
+            const { value: result, error } = solveEquation(currentSolveFor, values);
+            if (error) {
+                showError(error);
+            }
             inputs[currentSolveFor].value = result.toFixed(4);
             
             // Capture the calculation result
@@ -221,7 +224,10 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     
         if (isValid) {
-            const result = solveEquation(currentSolveFor, values);
+            const { value: result, error } = solveEquation(currentSolveFor, values);
+            if (error) {
+                showError(error);
+            }
             inputs[currentSolveFor].value = result.toFixed(4);
             
             // Capture the calculation result
@@ -234,22 +240,6 @@ document.addEventListener("DOMContentLoaded", function () {
         
            // Update visualizations
             updateVisualizations();
-        }
-    }
-
-    function solveEquation(solveFor, values) {
-        const product = variables.reduce((acc, variable) => {
-            return (variable === solveFor || variable === "N") ? acc : acc * values[variable];
-        }, 1);
-
-        if (solveFor === "N") {
-            return product;
-        } else {
-            if (product === 0) {
-                showError("Cannot divide by zero. Please adjust your inputs.");
-                return 0;
-            }
-            return (values.N || 0) / product;
         }
     }
 
