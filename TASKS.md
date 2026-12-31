@@ -26,4 +26,8 @@ Replace the example below with your own headings and boxes. Workers ignore it, b
 - [ ] (cleanup) `web/js/calc.js` defines `calculate()` twice, around lines 132 and 207. Work out whether the second one shadows the first or runs in another scope. Remove the dead copy, keep the behaviour the same, and say in the PR which one ran. Done when `grep -n "function calculate" web/js/calc.js` finds one definition and `node tests/run.js` passes.
   Needs: tests
 
+## Page
+
+- [ ] (load) The page runs in a browser. Right now `web/index.html` loads `web/js/calc.js` as a classic script, but `calc.js` starts with `import` statements, so the browser stops with a SyntaxError and nothing works. Make the page load and run, keeping the calculator, visualizations and traces working. Choose the smallest change that adds no dependency. If you use ES modules, say in `AGENTS.md` how to serve `web/` locally, because browsers refuse module scripts from `file://`. Say in the PR how you checked it, and in which browser. A console with no errors on load is the minimum.
+
 <!-- end of tasks -->
