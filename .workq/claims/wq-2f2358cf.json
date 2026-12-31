@@ -1,6 +1,6 @@
 {
   "task": "wq-2f2358cf",
-  "state": "claimed",
+  "state": "paused",
   "heading": [
     "Calculator"
   ],
@@ -12,7 +12,7 @@
   "expires_at": "2026-12-31T14:53:31Z",
   "deadline": "2026-12-31T17:53:31Z",
   "pr": null,
-  "reason": null,
+  "reason": "The task says the default N is 0.002, but the equation with the defaults in index.html gives 0.02 (1 x 0.2 x 1 x 0.1 x 0.01 x 0.1 x 1000), so the check cannot pass as written; the maintainer must decide which value is right.",
   "target": "main",
   "worker_version": "0.3.0+4c08bf9",
   "version_attempt": "at-6d994d8e"
