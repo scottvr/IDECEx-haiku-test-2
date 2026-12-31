@@ -1,0 +1,19 @@
+{
+  "task": "wq-c6526721",
+  "state": "claimed",
+  "heading": [
+    "Calculator"
+  ],
+  "text": "(presets) Add three preset scenario buttons, labelled with their names, plus a \"Default\" button, above the equation. Each sets all seven inputs and recalculates. Put the preset values as data in `web/js/equation.js` with a short comment on each preset's source or intent. Done when `node tests/run.js` checks that every preset has all seven values, each inside the variable's range, and the page shows the values after a click. Needs: tests",
+  "base": "06f76161c346ecd5d80749493fd679db4c3cd0be",
+  "worker": "kit-5",
+  "attempt": "at-a0a42db7",
+  "branch": "workq/wq-c6526721/at-a0a42db7",
+  "expires_at": "2026-12-31T15:06:07Z",
+  "deadline": "2026-12-31T18:06:07Z",
+  "pr": null,
+  "reason": null,
+  "target": "main",
+  "worker_version": "0.3.0+4c08bf9",
+  "version_attempt": "at-a0a42db7"
+}
