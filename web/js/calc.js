@@ -1,12 +1,3 @@
-import { 
-    createOrUpdateComparativeBarChart, 
-    createOrUpdateVariableRelationshipGraph,
-    createOrUpdateProbabilityDistributionCurve,
-    createOrUpdateGalaxyDensityHeatmap,
-    clearAllCharts
-} from './visualizations.js';
-
-
 document.addEventListener("DOMContentLoaded", function () {
     const variables = ["R_star", "f_p", "n_e", "f_l", "f_i", "f_c", "L", "N"];
     const inputs = {};
@@ -43,13 +34,12 @@ document.addEventListener("DOMContentLoaded", function () {
         button.addEventListener('click', () => applyPreset(preset));
         presetContainer.appendChild(button);
     });
-    document.getElementById('randomize-button').addEventListener('click', randomizeUnlocked);
 
-     document.getElementById('new-trace-button').addEventListener('click', startNewTrace);
-     document.getElementById('clear-trace-button').addEventListener('click', clearCurrentTrace);
-
-    const traceSelect = document.getElementById('trace-select');
-    traceSelect.addEventListener('change', (e) => switchTrace(parseInt(e.target.value)));
+    // index.html has no randomize or trace-control elements yet; add their listeners only if they exist.
+    listenIfPresent('randomize-button', 'click', randomizeUnlocked);
+    listenIfPresent('new-trace-button', 'click', startNewTrace);
+    listenIfPresent('clear-trace-button', 'click', clearCurrentTrace);
+    listenIfPresent('trace-select', 'change', (e) => switchTrace(parseInt(e.target.value)));
 
 
     function updateLockToolTip() {
@@ -188,6 +178,7 @@ document.addEventListener("DOMContentLoaded", function () {
     
     function updateTraceSelector() {
         const traceSelect = document.getElementById('trace-select');
+        if (!traceSelect) return;
         traceSelect.innerHTML = '';
         calculationHistory.traces.forEach((trace, index) => {
             const option = document.createElement('option');
@@ -262,11 +253,11 @@ document.addEventListener("DOMContentLoaded", function () {
             locks[v].checked = false;
         });
         solveForSelect.value = "N";
-        calculate();
         calculationHistory = {
-            traces: [[]],
+            traces: [{ id: 1, name: "Trace 1", calculations: [] }],
             currentTraceIndex: 0
         };
+        calculate();
         updateVisualizations();
     }
 
@@ -324,8 +315,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
+function listenIfPresent(id, event, handler) {
+    const element = document.getElementById(id);
+    if (element) element.addEventListener(event, handler);
+}
+
 function showError(message) {
-    const errorElement = document.getElementById('error-message');
+    const errorElement = document.getElementById('error-message') || document.getElementById('message-container');
+    if (!errorElement) return;
     errorElement.textContent = message;
     errorElement.style.display = 'block';
     setTimeout(() => {
