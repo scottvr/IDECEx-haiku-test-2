@@ -1,0 +1,19 @@
+{
+  "task": "wq-85ae12cf",
+  "state": "claimed",
+  "heading": [
+    "Page"
+  ],
+  "text": "(solve-reset) Make Reset keep the solve-for choice in step. `resetToDefaults` sets the solve-for select to N but does not change `currentSolveFor`, so the page shows N as the variable being solved while it still computes the previous one. Done when, after changing solve-for to R* and clicking Reset, the select and the editable/readonly fields both show N, and N is what is computed.",
+  "base": "2750819ed0da29f22144280c4ed358c7d3270432",
+  "worker": "kit-6",
+  "attempt": "at-1e9b13df",
+  "branch": "workq/wq-85ae12cf/at-1e9b13df",
+  "expires_at": "2026-12-31T15:14:24Z",
+  "deadline": "2026-12-31T18:14:24Z",
+  "pr": null,
+  "reason": null,
+  "target": "main",
+  "worker_version": "0.3.0+4c08bf9",
+  "version_attempt": "at-1e9b13df"
+}
