@@ -21,7 +21,7 @@ Replace the example below with your own headings and boxes. Workers ignore it, b
 - [ ] (presets) Add three preset scenario buttons, labelled with their names, plus a "Default" button, above the equation. Each sets all seven inputs and recalculates. Put the preset values as data in `web/js/equation.js` with a short comment on each preset's source or intent. Done when `node tests/run.js` checks that every preset has all seven values, each inside the variable's range, and the page shows the values after a click.
   Needs: tests
 
-- [ ] (mobile) At a 375px-wide viewport the page does not scroll sideways, and every input, lock checkbox and button can be reached and used. Do this with CSS media queries only, so the desktop layout does not change. Say in the PR how you checked it. If you could not run a browser, say so and show the rules you added.
+- [x] (mobile) At a 375px-wide viewport the page does not scroll sideways, and every input, lock checkbox and button can be reached and used. Do this with CSS media queries only, so the desktop layout does not change. Say in the PR how you checked it. If you could not run a browser, say so and show the rules you added. <!-- workq:wq-aea266cc -->
 
 - [ ] (cleanup) `web/js/calc.js` defines `calculate()` twice, around lines 132 and 207. Work out whether the second one shadows the first or runs in another scope. Remove the dead copy, keep the behaviour the same, and say in the PR which one ran. Done when `grep -n "function calculate" web/js/calc.js` finds one definition and `node tests/run.js` passes.
   Needs: tests
