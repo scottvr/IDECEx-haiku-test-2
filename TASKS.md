@@ -23,7 +23,7 @@ Replace the example below with your own headings and boxes. Workers ignore it, b
 
 - [x] (mobile) At a 375px-wide viewport the page does not scroll sideways, and every input, lock checkbox and button can be reached and used. Do this with CSS media queries only, so the desktop layout does not change. Say in the PR how you checked it. If you could not run a browser, say so and show the rules you added. <!-- workq:wq-aea266cc -->
 
-- [ ] (cleanup) `web/js/calc.js` defines `calculate()`, `startNewTrace()` and `randomizeUnlocked()` twice each, inside the same DOMContentLoaded handler, so the later definition wins and the earlier one is dead. Remove the dead copy of each, keeping the one the page runs. Where the two copies differ, keep the one that builds a proper trace object (`{ id, name, calculations }`), not `[]`. Otherwise keep the behaviour the same. Done when `grep -n "function calculate\|function startNewTrace\|function randomizeUnlocked" web/js/calc.js` finds one definition of each, and `node tests/run.js` passes. Say in the PR which copy ran for each.
+- [x] (cleanup) `web/js/calc.js` defines `calculate()`, `startNewTrace()` and `randomizeUnlocked()` twice each, inside the same DOMContentLoaded handler, so the later definition wins and the earlier one is dead. Remove the dead copy of each, keeping the one the page runs. Where the two copies differ, keep the one that builds a proper trace object (`{ id, name, calculations }`), not `[]`. Otherwise keep the behaviour the same. Done when `grep -n "function calculate\|function startNewTrace\|function randomizeUnlocked" web/js/calc.js` finds one definition of each, and `node tests/run.js` passes. Say in the PR which copy ran for each. <!-- workq:wq-a8afbc8c -->
   Needs: tests
 
 ## Page

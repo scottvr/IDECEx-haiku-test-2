@@ -120,52 +120,11 @@ document.addEventListener("DOMContentLoaded", function () {
         calculationHistory.traces[calculationHistory.currentTraceIndex].calculations.push(calculationResult);
     }
     
-    function calculate() {
-        const values = {};
-        let isValid = true;
-    
-        variables.forEach(variable => {
-            if (variable !== currentSolveFor && !inputs[variable].readOnly) {
-                const value = parseFloat(inputs[variable].value) || 0;
-                if (validateInput(variable, value)) {
-                    values[variable] = value;
-                } else {
-                    isValid = false;
-                    showError(`Invalid input for ${variable}. Please enter a valid value.`);
-                }
-            }
-        });
-    
-        if (isValid) {
-            const { value: result, error } = solveEquation(currentSolveFor, values);
-            if (error) {
-                showError(error);
-            }
-            inputs[currentSolveFor].value = result.toFixed(4);
-            
-            // Capture the calculation result
-            const calculationResult = { 
-                timestamp: Date.now(),
-                ...values, 
-                [currentSolveFor]: result 
-            };
-            addCalculationToCurrentTrace(calculationResult);
-            
-            // Update visualizations
-            updateVisualizations();
-        }
-    }
-    
-    function randomizeUnlocked() {
-        variables.forEach(variable => {
-            if (variable !== currentSolveFor && !locks[variable].checked) {
-                inputs[variable].value = getRandomValue(variable);
-            }
-        });
-        calculate();
-    }
-    
     function startNewTrace() {
+        if (calculationHistory.traces.length >= maxTraces) {
+            showMessage("Maximum number of traces reached. Please clear a trace to start a new one.");
+            return;
+        }
         const newTraceId = calculationHistory.traces.length + 1;
         calculationHistory.traces.push({
             id: newTraceId,
@@ -297,15 +256,6 @@ document.addEventListener("DOMContentLoaded", function () {
         };
         clearAllCharts();
         updateVisualizations();
-    }
-
-    function startNewTrace() {
-        if (calculationHistory.traces.length < maxTraces) {
-            calculationHistory.traces.push([]);
-            calculationHistory.currentTraceIndex = calculationHistory.traces.length - 1;
-        } else {
-            showMessage("Maximum number of traces reached. Please clear a trace to start a new one.");
-        }
     }
 
     // Initialize the interface
