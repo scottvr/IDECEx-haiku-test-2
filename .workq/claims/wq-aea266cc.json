@@ -1,0 +1,19 @@
+{
+  "task": "wq-aea266cc",
+  "state": "claimed",
+  "heading": [
+    "Calculator"
+  ],
+  "text": "(mobile) At a 375px-wide viewport the page does not scroll sideways, and every input, lock checkbox and button can be reached and used. Do this with CSS media queries only, so the desktop layout does not change. Say in the PR how you checked it. If you could not run a browser, say so and show the rules you added.",
+  "base": "125a446bf088a6623dac58399af2a3ec507d6408",
+  "worker": "kit-2",
+  "attempt": "at-bdef0ff3",
+  "branch": "workq/wq-aea266cc/at-bdef0ff3",
+  "expires_at": "2026-12-31T14:53:26Z",
+  "deadline": "2026-12-31T17:53:26Z",
+  "pr": null,
+  "reason": null,
+  "target": "main",
+  "worker_version": "0.3.0+4c08bf9",
+  "version_attempt": "at-bdef0ff3"
+}
