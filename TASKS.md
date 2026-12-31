@@ -14,4 +14,16 @@ Replace the example below with your own headings and boxes. Workers ignore it, b
 - [ ] Preserve empty fields at the end of a record. A fixture with two of them reads and writes back unchanged.
 ```
 
+## Calculator
+
+- [ ] (tests) Add `tests/run.js`, a test runner with no dependencies beyond Node's built-in `assert`. First move the solve arithmetic out of `web/js/calc.js` into `web/js/equation.js`, loaded by `web/index.html` before `calc.js`, and let Node import it (for example with a guarded `module.exports`). The runner must check that, with the other six variables at their defaults from `index.html`, solving for each of the seven variables from the value it computes gives the same value back within a relative error of 1e-9. It must also check that the default N is 0.002. `node tests/run.js` prints the result and exits 0 only when every check passes. The page must behave as before in a browser.
+
+- [ ] (presets) Add three preset scenario buttons, labelled with their names, plus a "Default" button, above the equation. Each sets all seven inputs and recalculates. Put the preset values as data in `web/js/equation.js` with a short comment on each preset's source or intent. Done when `node tests/run.js` checks that every preset has all seven values, each inside the variable's range, and the page shows the values after a click.
+  Needs: tests
+
+- [ ] (mobile) At a 375px-wide viewport the page does not scroll sideways, and every input, lock checkbox and button can be reached and used. Do this with CSS media queries only, so the desktop layout does not change. Say in the PR how you checked it. If you could not run a browser, say so and show the rules you added.
+
+- [ ] (cleanup) `web/js/calc.js` defines `calculate()` twice, around lines 132 and 207. Work out whether the second one shadows the first or runs in another scope. Remove the dead copy, keep the behaviour the same, and say in the PR which one ran. Done when `grep -n "function calculate" web/js/calc.js` finds one definition and `node tests/run.js` passes.
+  Needs: tests
+
 <!-- end of tasks -->
