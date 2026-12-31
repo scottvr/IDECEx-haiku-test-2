@@ -1,0 +1,19 @@
+{
+  "task": "wq-a8afbc8c",
+  "state": "claimed",
+  "heading": [
+    "Calculator"
+  ],
+  "text": "(cleanup) `web/js/calc.js` defines `calculate()`, `startNewTrace()` and `randomizeUnlocked()` twice each, inside the same DOMContentLoaded handler, so the later definition wins and the earlier one is dead. Remove the dead copy of each, keeping the one the page runs. Where the two copies differ, keep the one that builds a proper trace object (`{ id, name, calculations }`), not `[]`. Otherwise keep the behaviour the same. Done when `grep -n \"function calculate\\|function startNewTrace\\|function randomizeUnlocked\" web/js/calc.js` finds one definition of each, and `node tests/run.js` passes. Say in the PR which copy ran for each. Needs: tests",
+  "base": "2750819ed0da29f22144280c4ed358c7d3270432",
+  "worker": "kit-7",
+  "attempt": "at-a7efb88f",
+  "branch": "workq/wq-a8afbc8c/at-a7efb88f",
+  "expires_at": "2026-12-31T15:14:17Z",
+  "deadline": "2026-12-31T18:14:17Z",
+  "pr": null,
+  "reason": null,
+  "target": "main",
+  "worker_version": "0.3.0+4c08bf9",
+  "version_attempt": "at-a7efb88f"
+}
