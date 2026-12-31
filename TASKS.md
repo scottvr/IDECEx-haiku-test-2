@@ -30,4 +30,6 @@ Replace the example below with your own headings and boxes. Workers ignore it, b
 
 - [x] (load) The page runs in a browser. Right now `web/index.html` loads `web/js/calc.js` as a classic script, but `calc.js` starts with `import` statements, so the browser stops with a SyntaxError and nothing works. Make the page load and run, keeping the calculator, visualizations and traces working. Choose the smallest change that adds no dependency. If you use ES modules, say in `AGENTS.md` how to serve `web/` locally, because browsers refuse module scripts from `file://`. Say in the PR how you checked it, and in which browser. A console with no errors on load is the minimum. <!-- workq:wq-d5d4295c -->
 
+- [ ] (solve-reset) Make Reset keep the solve-for choice in step. `resetToDefaults` sets the solve-for select to N but does not change `currentSolveFor`, so the page shows N as the variable being solved while it still computes the previous one. Done when, after changing solve-for to R* and clicking Reset, the select and the editable/readonly fields both show N, and N is what is computed.
+
 <!-- end of tasks -->
