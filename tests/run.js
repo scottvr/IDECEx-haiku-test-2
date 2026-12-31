@@ -8,7 +8,13 @@ const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
 
-const { EQUATION_TERMS, solveEquation } = require("../web/js/equation.js");
+const {
+    EQUATION_TERMS,
+    VARIABLE_RANGES,
+    DEFAULT_PRESET,
+    SCENARIO_PRESETS,
+    solveEquation,
+} = require("../web/js/equation.js");
 
 const REL_TOL = 1e-9;
 const DEFAULT_N = 0.02; // 1 × 0.2 × 1 × 0.1 × 0.01 × 0.1 × 1000
@@ -96,6 +102,43 @@ check("a zero term reports a divide-by-zero error instead of a value", () => {
     const known = { N: 0, f_p: 0, n_e: 1, f_l: 0.1, f_i: 0.01, f_c: 0.1, L: 1000 };
     const { error } = solveEquation("R_star", known);
     assert.ok(error && error.includes("Cannot divide by zero"), `error was ${error}`);
+});
+
+// Presets: the buttons above the equation set these values.
+const PRESETS = [DEFAULT_PRESET, ...SCENARIO_PRESETS];
+
+check("there are three scenario presets besides Default", () => {
+    assert.strictEqual(SCENARIO_PRESETS.length, 3, `found ${SCENARIO_PRESETS.length}`);
+});
+
+check("preset names are non-empty and unique", () => {
+    const names = PRESETS.map((preset) => preset.name);
+    assert.ok(names.every((name) => typeof name === "string" && name.trim() !== ""), `names: ${names}`);
+    assert.strictEqual(new Set(names).size, names.length, `names: ${names}`);
+});
+
+for (const preset of PRESETS) {
+    check(`preset "${preset.name}" has all seven terms, each inside its range`, () => {
+        assert.deepStrictEqual(
+            Object.keys(preset.values).sort(),
+            [...EQUATION_TERMS].sort(),
+            `found ${Object.keys(preset.values).join(", ")}`
+        );
+        for (const variable of EQUATION_TERMS) {
+            const value = preset.values[variable];
+            const [min, max] = VARIABLE_RANGES[variable];
+            assert.ok(
+                typeof value === "number" && Number.isFinite(value) && value >= min && value <= max,
+                `${variable} is ${value}, outside ${min} to ${max}`
+            );
+        }
+    });
+}
+
+check("the Default preset matches the defaults in index.html", () => {
+    for (const variable of EQUATION_TERMS) {
+        assert.strictEqual(DEFAULT_PRESET.values[variable], defaults[variable], variable);
+    }
 });
 
 console.log("");

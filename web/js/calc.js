@@ -32,6 +32,17 @@ document.addEventListener("DOMContentLoaded", function () {
     solveForSelect.addEventListener("change", updateSolveForVariable);
 
     document.getElementById('reset-button').addEventListener('click', resetToDefaults);
+
+    // One button per preset, labelled with its name, from the data in equation.js.
+    const presetContainer = document.getElementById('preset-buttons');
+    [DEFAULT_PRESET, ...SCENARIO_PRESETS].forEach(preset => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = preset.name;
+        button.title = preset.intent;
+        button.addEventListener('click', () => applyPreset(preset));
+        presetContainer.appendChild(button);
+    });
     document.getElementById('randomize-button').addEventListener('click', randomizeUnlocked);
 
      document.getElementById('new-trace-button').addEventListener('click', startNewTrace);
@@ -72,17 +83,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function validateInput(variable, value) {
-        const ranges = {
-            R_star: [0, Infinity],
-            f_p: [0, 1],
-            n_e: [0, Infinity],
-            f_l: [0, 1],
-            f_i: [0, 1],
-            f_c: [0, 1],
-            L: [0, Infinity],
-            N: [0, Infinity]
-        };
-        const [min, max] = ranges[variable];
+        const [min, max] = VARIABLE_RANGES[variable];
         return value >= min && value <= max;
     }
 
@@ -241,6 +242,15 @@ document.addEventListener("DOMContentLoaded", function () {
            // Update visualizations
             updateVisualizations();
         }
+    }
+
+    // Sets the seven terms from a preset and recalculates. The solved-for
+    // input is read-only, so it is recomputed rather than taken from the preset.
+    function applyPreset(preset) {
+        EQUATION_TERMS.forEach(variable => {
+            inputs[variable].value = preset.values[variable];
+        });
+        calculate();
     }
 
     function resetToDefaults() {
