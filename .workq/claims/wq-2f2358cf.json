@@ -1,0 +1,19 @@
+{
+  "task": "wq-2f2358cf",
+  "state": "claimed",
+  "heading": [
+    "Calculator"
+  ],
+  "text": "(tests) Add `tests/run.js`, a test runner with no dependencies beyond Node's built-in `assert`. First move the solve arithmetic out of `web/js/calc.js` into `web/js/equation.js`, loaded by `web/index.html` before `calc.js`, and let Node import it (for example with a guarded `module.exports`). The runner must check that, with the other six variables at their defaults from `index.html`, solving for each of the seven variables from the value it computes gives the same value back within a relative error of 1e-9. It must also check that the default N is 0.002. `node tests/run.js` prints the result and exits 0 only when every check passes. The page must behave as before in a browser.",
+  "base": "125a446bf088a6623dac58399af2a3ec507d6408",
+  "worker": "kit-1",
+  "attempt": "at-6d994d8e",
+  "branch": "workq/wq-2f2358cf/at-6d994d8e",
+  "expires_at": "2026-12-31T14:53:31Z",
+  "deadline": "2026-12-31T17:53:31Z",
+  "pr": null,
+  "reason": null,
+  "target": "main",
+  "worker_version": "0.3.0+4c08bf9",
+  "version_attempt": "at-6d994d8e"
+}
