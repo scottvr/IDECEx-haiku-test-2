@@ -1,5 +1,22 @@
 
-function createComparativeBarChart(data) {
+// Each Chart.js chart lives on a fixed canvas, so an update destroys the previous chart first.
+function destroyChartOn(canvasId) {
+    const canvas = document.getElementById(canvasId);
+    const previous = canvas && window.Chart ? Chart.getChart(canvas) : undefined;
+    if (previous) previous.destroy();
+}
+
+function clearAllCharts() {
+    destroyChartOn('comparativeBarChart');
+    destroyChartOn('probabilityDistributionCurve');
+    ['variableRelationshipGraph', 'galaxyDensityHeatmap'].forEach(id => {
+        const div = document.getElementById(id);
+        if (div && window.Plotly) Plotly.purge(div);
+    });
+}
+
+function createOrUpdateComparativeBarChart(data) {
+    destroyChartOn('comparativeBarChart');
     const ctx = document.getElementById('comparativeBarChart').getContext('2d');
     new Chart(ctx, {
         type: 'bar',
@@ -22,7 +39,7 @@ function createComparativeBarChart(data) {
     });
 }
 
-function createVariableRelationshipGraph(data) {
+function createOrUpdateVariableRelationshipGraph(data) {
     Plotly.newPlot('variableRelationshipGraph', [{
         x: data.xValues,
         y: data.yValues,
@@ -35,7 +52,8 @@ function createVariableRelationshipGraph(data) {
     });
 }
 
-function createProbabilityDistributionCurve(data) {
+function createOrUpdateProbabilityDistributionCurve(data) {
+    destroyChartOn('probabilityDistributionCurve');
     const ctx = document.getElementById('probabilityDistributionCurve').getContext('2d');
     new Chart(ctx, {
         type: 'line',
@@ -58,7 +76,7 @@ function createProbabilityDistributionCurve(data) {
     });
 }
 
-function createGalaxyDensityHeatmap(data) {
+function createOrUpdateGalaxyDensityHeatmap(data) {
     Plotly.newPlot('galaxyDensityHeatmap', [{
         z: data.densityValues,
         type: 'heatmap',
