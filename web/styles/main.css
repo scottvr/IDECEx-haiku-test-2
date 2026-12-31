@@ -166,4 +166,37 @@ button:hover {
 
 h1:hover + .deq-mathtml {
     color: #000
+}
+
+/* Narrow screens: let the equation wrap instead of scrolling sideways.
+   Desktop rules above are unchanged. */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .equation-row {
+        flex-wrap: wrap;
+    }
+
+    .variable-group {
+        margin: 4px 2px;
+    }
+
+    .variable-group input[type="number"] {
+        width: 64px;
+    }
+
+    .variable-group input[type="checkbox"] {
+        margin-left: 3px;
+    }
+
+    canvas,
+    .visualization-container > div {
+        max-width: 100%;
+    }
 }    
