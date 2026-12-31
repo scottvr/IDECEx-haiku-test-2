@@ -1,6 +1,6 @@
 {
   "task": "wq-85ae12cf",
-  "state": "claimed",
+  "state": "submitted",
   "heading": [
     "Page"
   ],
@@ -11,7 +11,7 @@
   "branch": "workq/wq-85ae12cf/at-1e9b13df",
   "expires_at": "2026-12-31T15:14:24Z",
   "deadline": "2026-12-31T18:14:24Z",
-  "pr": null,
+  "pr": 14,
   "reason": null,
   "target": "main",
   "worker_version": "0.3.0+4c08bf9",
